@@ -1,0 +1,26 @@
+title: SSH Login Attempt With Invalid Username
+id: 5d08ea97-1b6d-49d0-8940-ba9f2564416a
+status: experimental
+description: |
+  Detects SSH logins for usernames that do not exist on the host. Attackers and bots
+  cycle through common names like admin, oracle, ubuntu and test, which is a sign of
+  password guessing or spraying.
+references:
+  - https://attack.mitre.org/techniques/T1110/003/
+author: DAV0H
+date: 2026-12-07
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+  - attack.t1110.003
+logsource:
+  product: linux
+  service: sshd
+detection:
+  keywords:
+    - 'Invalid user'
+    - 'Failed password for invalid user'
+  condition: keywords
+falsepositives:
+  - A legitimate user typing the wrong username
+level: low

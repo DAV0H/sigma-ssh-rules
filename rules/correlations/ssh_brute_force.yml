@@ -1,0 +1,27 @@
+title: SSH Brute Force From One Source
+id: 2d39b4ec-f9a4-41a8-a4d2-21475bb0c49a
+status: experimental
+description: |
+  Five or more failed SSH passwords from the same source IP within one minute.
+  Humans don't fail that fast, so this is almost always an automated tool like Hydra.
+  Needs parsed logs with the source IP in its own field (source.ip, as produced by the
+  Elastic/Filebeat system module). Rename the field to match your SIEM.
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+author: DAV0H
+date: 2026-12-07
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+correlation:
+  type: event_count
+  rules:
+    - b591a6dc-b900-4947-a286-5235960e5f5f  # SSH Failed Password Login
+  group-by:
+    - source.ip
+  timespan: 1m
+  condition:
+    gte: 5
+falsepositives:
+  - Misconfigured scripts retrying with a bad password
+level: high

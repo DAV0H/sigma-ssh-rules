@@ -1,0 +1,15 @@
+Dec  7 01:10:01 web01 sshd[1201]: Invalid user admin from 203.0.113.45 port 51122
+Dec  7 01:10:01 web01 sshd[1201]: Failed password for invalid user admin from 203.0.113.45 port 51122 ssh2
+Dec  7 01:10:04 web01 sshd[1203]: Failed password for invalid user oracle from 203.0.113.45 port 51130 ssh2
+Dec  7 01:10:07 web01 sshd[1205]: Failed password for root from 203.0.113.45 port 51140 ssh2
+Dec  7 01:10:09 web01 sshd[1207]: Failed password for root from 203.0.113.45 port 51150 ssh2
+Dec  7 01:10:12 web01 sshd[1209]: Failed password for root from 203.0.113.45 port 51160 ssh2
+Dec  7 01:10:15 web01 sshd[1211]: Accepted password for root from 203.0.113.45 port 51170 ssh2
+Dec  7 01:10:15 web01 sshd[1211]: pam_unix(sshd:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 01:11:02 web01 useradd[1290]: new group: name=sysupdate, GID=1002
+Dec  7 01:11:02 web01 useradd[1290]: new user: name=sysupdate, UID=1002, GID=1002, home=/home/sysupdate, shell=/bin/bash, from=/dev/pts/0
+Dec  7 01:11:20 web01 usermod[1301]: add 'sysupdate' to group 'sudo'
+Dec  7 01:11:20 web01 usermod[1301]: add 'sysupdate' to shadow group 'sudo'
+Dec  7 02:00:00 web01 sshd[1400]: Accepted publickey for jdoe from 192.168.1.20 port 55000 ssh2: ED25519 SHA256:abc123
+Dec  7 02:05:00 web01 sudo:    jdoe : TTY=pts/1 ; PWD=/home/jdoe ; USER=root ; COMMAND=/usr/bin/apt update
+Dec  7 02:30:00 web01 sudo:    guest : 3 incorrect password attempts ; TTY=pts/2 ; PWD=/home/guest ; USER=root ; COMMAND=/bin/bash

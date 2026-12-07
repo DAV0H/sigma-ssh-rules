@@ -1,0 +1,31 @@
+title: SSH Authorized Keys File Modified
+id: e81f3274-425d-49bd-8319-9c22a31dc410
+status: experimental
+description: |
+  Detects writes to an authorized_keys file. Adding a public key there is one of the
+  most common Linux persistence tricks, because the attacker can log back in even after
+  the password is reset. Requires an auditd watch rule, for example:
+    -w /root/.ssh/authorized_keys -p wa -k ssh_keys
+    -w /home/ -p wa -k home_writes
+references:
+  - https://attack.mitre.org/techniques/T1098/004/
+author: DAV0H
+date: 2026-12-07
+tags:
+  - attack.persistence
+  - attack.t1098.004
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    type: 'PATH'
+    name|endswith: '/.ssh/authorized_keys'
+    nametype:
+      - 'CREATE'
+      - 'NORMAL'
+  condition: selection
+falsepositives:
+  - Users adding their own keys
+  - Configuration management tools (Ansible, Puppet) deploying keys
+level: medium

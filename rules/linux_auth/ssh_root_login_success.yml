@@ -1,0 +1,30 @@
+title: Successful SSH Login As Root
+id: 258a4e98-0ba1-4038-b08b-ce36ff28b2b7
+status: experimental
+description: |
+  Detects a successful SSH login directly as root. Best practice is to set
+  PermitRootLogin no and use sudo, so a direct root login is either a misconfiguration
+  or an attacker using stolen or guessed credentials.
+references:
+  - https://attack.mitre.org/techniques/T1078/003/
+  - https://attack.mitre.org/techniques/T1021/004/
+author: DAV0H
+date: 2026-12-07
+tags:
+  - attack.initial-access
+  - attack.persistence
+  - attack.lateral-movement
+  - attack.t1078.003
+  - attack.t1021.004
+logsource:
+  product: linux
+  service: sshd
+detection:
+  keywords:
+    - 'Accepted password for root'
+    - 'Accepted publickey for root'
+    - 'Accepted keyboard-interactive/pam for root'
+  condition: keywords
+falsepositives:
+  - Systems where administrators intentionally log in as root
+level: high

@@ -1,0 +1,26 @@
+title: User Added To Sudo Or Wheel Group
+id: d0ff725c-f0fd-4d30-9b1a-ed1bdbccd862
+status: experimental
+description: |
+  Detects a user being added to a group that grants admin rights (sudo, wheel, admin).
+  Attackers do this to make a backdoor account into an administrator.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: DAV0H
+date: 2026-12-07
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: linux
+  service: auth
+detection:
+  keywords:
+    - "to group 'sudo'"
+    - "to group 'wheel'"
+    - "to group 'admin'"
+  condition: keywords
+falsepositives:
+  - Administrators granting sudo to a new team member
+level: high

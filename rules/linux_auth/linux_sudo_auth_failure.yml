@@ -1,0 +1,23 @@
+title: Repeated Sudo Password Failures
+id: 2db1c17a-2e25-4cd3-b6bd-d9a56fb20c16
+status: experimental
+description: |
+  Detects sudo locking out after several wrong passwords. Someone on the box may be
+  trying to guess the password of the account they compromised to get root.
+references:
+  - https://attack.mitre.org/techniques/T1548/003/
+author: DAV0H
+date: 2026-12-07
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  service: auth
+detection:
+  keywords:
+    - 'incorrect password attempts'
+  condition: keywords
+falsepositives:
+  - A user who forgot their password
+level: medium
